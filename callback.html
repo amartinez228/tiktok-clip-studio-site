@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Clip Studio — Completing Sign-In</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 640px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    code {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Completing TikTok Authorization...</h2>
+  <p id="status">Forwarding authorization response to your local TikTok Clip Studio CLI...</p>
+  <div id="fallback" style="display:none;">
+    <p>If your browser blocked the redirect to localhost, click the link below:</p>
+    <p><a id="local-link" href="#">Continue to local TikTok Clip Studio</a></p>
+  </div>
+  <script>
+    (function () {
+      var target = "http://127.0.0.1:8765/callback" + window.location.search;
+      var link = document.getElementById("local-link");
+      link.href = target;
+      document.getElementById("fallback").style.display = "block";
+      if (window.location.search && window.location.search.length > 1) {
+        window.location.replace(target);
+      } else {
+        document.getElementById("status").textContent =
+          "No OAuth parameters found in the URL. Start login from `clip-studio tiktok login`.";
+      }
+    })();
+  </script>
+</body>
+</html>
